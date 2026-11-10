@@ -91,6 +91,11 @@ public class parkingManagementUI extends javax.swing.JFrame {
         });
 
         btnClear.setText("CLEAR");
+        btnClear.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnClearActionPerformed(evt);
+            }
+        });
 
         btnExitVehicle.setText("RECORD EXIT & BILL");
 
@@ -201,6 +206,11 @@ public class parkingManagementUI extends javax.swing.JFrame {
     private void btnAddVehicleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddVehicleActionPerformed
 registerVehicle();        // TODO add your handling code here:
     }//GEN-LAST:event_btnAddVehicleActionPerformed
+
+    private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
+  clearInputs();     // TODO add your handling code here:
+       
+    }//GEN-LAST:event_btnClearActionPerformed
 
     /**
      * @param args the command line arguments
