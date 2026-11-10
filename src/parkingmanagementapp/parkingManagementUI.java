@@ -98,6 +98,11 @@ public class parkingManagementUI extends javax.swing.JFrame {
         });
 
         btnExitVehicle.setText("RECORD EXIT & BILL");
+        btnExitVehicle.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnExitVehicleActionPerformed(evt);
+            }
+        });
 
         jLabel6.setText("Search Parked Vehicle");
 
@@ -220,6 +225,10 @@ registerVehicle();        // TODO add your handling code here:
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
 searchVehicle();        // TODO add your handling code here:
     }//GEN-LAST:event_btnSearchActionPerformed
+
+    private void btnExitVehicleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExitVehicleActionPerformed
+recordExitVehicle();        // TODO add your handling code here:
+    }//GEN-LAST:event_btnExitVehicleActionPerformed
 
     /**
      * @param args the command line arguments
