@@ -219,6 +219,16 @@ public class parkingManagementUI extends javax.swing.JFrame {
             }
         });
     }
+    private void registerVehicle() {
+        String plate = txtPlateNumber.getText().trim();
+        String type = (String) cbVehicleType.getSelectedItem();
+        String owner = txtOwnerName.getText().trim();
+
+        if (plate.isEmpty() || owner.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please fill in all vehicle information.", "Input Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAddVehicle;
