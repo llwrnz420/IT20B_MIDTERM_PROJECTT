@@ -15,6 +15,7 @@ public class parkingManagementUI extends javax.swing.JFrame {
      */
     public parkingManagementUI() {
         initComponents();
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -76,7 +77,7 @@ public class parkingManagementUI extends javax.swing.JFrame {
 
         jLabel5.setText("Vehicle Type");
 
-        cbVehicleType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cbVehicleType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "CAR", "MOTORCYCLE", "TRUCK" }));
 
         btnAddVehicle.setText("REGISTER VEHICLE");
 
