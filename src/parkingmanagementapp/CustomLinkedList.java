@@ -25,4 +25,17 @@ public class CustomLinkedList {
     public VehicleNode getHead() {
         return head;
     }
+public void add(String plateNumber, String vehicleType, String ownerName, long entryTime) {
+        VehicleNode newNode = new VehicleNode(plateNumber, vehicleType, ownerName, entryTime);
+        if (head == null) {
+            head = newNode;
+        } else {
+            VehicleNode current = head;
+            while (current.next != null) {
+                current = current.next;
+            }
+            current.next = newNode;
+        }
+        size++;
+    }
 }
