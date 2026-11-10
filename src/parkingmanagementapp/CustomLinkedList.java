@@ -49,4 +49,13 @@ public void add(String plateNumber, String vehicleType, String ownerName, long e
         }
         return null;
     }
-}
+// Manual Node Deletion by Plate Number
+    public boolean remove(String plateNumber) {
+        if (head == null) return false;
+
+        if (head.plateNumber.equalsIgnoreCase(plateNumber)) {
+            head = head.next;
+            size--;
+            return true;
+        }
+    
