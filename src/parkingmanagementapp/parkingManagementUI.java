@@ -254,7 +254,29 @@ public class parkingManagementUI extends javax.swing.JFrame {
         txtOwnerName.setText("");
         txtSearchPlate.setText("");
     }
+private void searchVehicle() {
+        String query = txtSearchPlate.getText().trim();
+        if (query.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Enter a plate number to search.", "Input Error", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
 
+        VehicleNode found = parkingList.search(query);
+
+        if (found != null) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "SEARCH RESULT: FOUND\n\n" +
+                            "Plate Number: " + found.plateNumber + "\n" +
+                            "Owner: " + found.ownerName + "\n" +
+                            "Type: " + found.vehicleType + "\n" +
+                            "Entry Timestamp: " + found.entryTimeMillis + " ms",
+                    "Search Result", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "SEARCH RESULT: NOT FOUND\n\nNo vehicle found under plate: \"" + query + "\"",
+                    "Search Result", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAddVehicle;
