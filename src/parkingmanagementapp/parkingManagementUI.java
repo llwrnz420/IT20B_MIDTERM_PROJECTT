@@ -38,6 +38,9 @@ public class parkingManagementUI extends javax.swing.JFrame {
         btnAddVehicle = new javax.swing.JButton();
         btnClear = new javax.swing.JButton();
         btnExitVehicle = new javax.swing.JButton();
+        jLabel6 = new javax.swing.JLabel();
+        txtSearchPlate = new javax.swing.JTextField();
+        btnSearch = new javax.swing.JButton();
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -78,6 +81,10 @@ public class parkingManagementUI extends javax.swing.JFrame {
 
         btnExitVehicle.setText("RECORD EXIT & BILL");
 
+        jLabel6.setText("Search Parked Vehicle");
+
+        btnSearch.setText("SEARCH");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -108,11 +115,19 @@ public class parkingManagementUI extends javax.swing.JFrame {
                                         .addComponent(cbVehicleType, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))))))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(22, 22, 22)
-                        .addComponent(btnAddVehicle)
-                        .addGap(40, 40, 40)
-                        .addComponent(btnClear)
-                        .addGap(53, 53, 53)
-                        .addComponent(btnExitVehicle)))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(48, 48, 48)
+                                .addComponent(txtSearchPlate, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnSearch))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnAddVehicle)
+                                .addGap(40, 40, 40)
+                                .addComponent(btnClear)
+                                .addGap(53, 53, 53)
+                                .addComponent(btnExitVehicle)))))
                 .addContainerGap(111, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -139,7 +154,12 @@ public class parkingManagementUI extends javax.swing.JFrame {
                     .addComponent(btnAddVehicle)
                     .addComponent(btnClear)
                     .addComponent(btnExitVehicle))
-                .addContainerGap(202, Short.MAX_VALUE))
+                .addGap(25, 25, 25)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6)
+                    .addComponent(txtSearchPlate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSearch))
+                .addContainerGap(154, Short.MAX_VALUE))
         );
 
         pack();
@@ -188,14 +208,17 @@ public class parkingManagementUI extends javax.swing.JFrame {
     private javax.swing.JButton btnAddVehicle;
     private javax.swing.JButton btnClear;
     private javax.swing.JButton btnExitVehicle;
+    private javax.swing.JButton btnSearch;
     private javax.swing.JComboBox<String> cbVehicleType;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JTextField txtOwnerName;
     private javax.swing.JTextField txtPlateNumber;
+    private javax.swing.JTextField txtSearchPlate;
     // End of variables declaration//GEN-END:variables
 }
