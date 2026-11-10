@@ -38,4 +38,15 @@ public void add(String plateNumber, String vehicleType, String ownerName, long e
         }
         size++;
     }
+// Manual Linear Search inspecting memory nodes directly
+    public VehicleNode search(String plateNumber) {
+        VehicleNode current = head;
+        while (current != null) {
+            if (current.plateNumber.equalsIgnoreCase(plateNumber)) {
+                return current;
+            }
+            current = current.next;
+        }
+        return null;
+    }
 }
