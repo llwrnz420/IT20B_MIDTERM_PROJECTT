@@ -58,4 +58,15 @@ public void add(String plateNumber, String vehicleType, String ownerName, long e
             size--;
             return true;
         }
-    
+         VehicleNode current = head;
+        while (current.next != null) {
+            if (current.next.plateNumber.equalsIgnoreCase(plateNumber)) {
+                current.next = current.next.next;
+                size--;
+                return true;
+            }
+            current = current.next;
+        }
+        return false;
+    }
+}
