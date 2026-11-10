@@ -102,6 +102,11 @@ public class parkingManagementUI extends javax.swing.JFrame {
         jLabel6.setText("Search Parked Vehicle");
 
         btnSearch.setText("SEARCH");
+        btnSearch.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSearchActionPerformed(evt);
+            }
+        });
 
         jLabel7.setText("Parked Vehicles Records");
 
@@ -211,6 +216,10 @@ registerVehicle();        // TODO add your handling code here:
   clearInputs();     // TODO add your handling code here:
        
     }//GEN-LAST:event_btnClearActionPerformed
+
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
+searchVehicle();        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSearchActionPerformed
 
     /**
      * @param args the command line arguments
