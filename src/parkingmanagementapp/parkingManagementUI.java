@@ -315,6 +315,25 @@ private void recordExitVehicle() {
             javax.swing.JOptionPane.showMessageDialog(this, "Vehicle exit recorded and removed from queue.");
         }
     }
+private void updateDisplayArea() {
+        StringBuilder sb = new StringBuilder();
+        VehicleNode current = parkingList.getHead();
+        int count = 1;
+
+        if (current == null) {
+            txtDisplayArea.setText("[ No vehicles currently parked ]");
+            return;
+        }
+
+        while (current != null) {
+            sb.append(count++).append(". Plate: ").append(current.plateNumber)
+              .append(" | Type: ").append(current.vehicleType)
+              .append(" | Owner: ").append(current.ownerName)
+              .append(" | Entry Timestamp: ").append(current.entryTimeMillis).append(" ms\n");
+            current = current.next;
+        }
+        txtDisplayArea.setText(sb.toString());
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAddVehicle;
