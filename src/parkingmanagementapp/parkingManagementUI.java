@@ -41,6 +41,9 @@ public class parkingManagementUI extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
         txtSearchPlate = new javax.swing.JTextField();
         btnSearch = new javax.swing.JButton();
+        jLabel7 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txtDisplayArea = new javax.swing.JTextArea();
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -85,6 +88,12 @@ public class parkingManagementUI extends javax.swing.JFrame {
 
         btnSearch.setText("SEARCH");
 
+        jLabel7.setText("Parked Vehicles Records");
+
+        txtDisplayArea.setColumns(20);
+        txtDisplayArea.setRows(5);
+        jScrollPane1.setViewportView(txtDisplayArea);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -127,8 +136,10 @@ public class parkingManagementUI extends javax.swing.JFrame {
                                 .addGap(40, 40, 40)
                                 .addComponent(btnClear)
                                 .addGap(53, 53, 53)
-                                .addComponent(btnExitVehicle)))))
-                .addContainerGap(111, Short.MAX_VALUE))
+                                .addComponent(btnExitVehicle))
+                            .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 509, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(36, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -159,7 +170,11 @@ public class parkingManagementUI extends javax.swing.JFrame {
                     .addComponent(jLabel6)
                     .addComponent(txtSearchPlate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnSearch))
-                .addContainerGap(154, Short.MAX_VALUE))
+                .addGap(26, 26, 26)
+                .addComponent(jLabel7)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(14, Short.MAX_VALUE))
         );
 
         pack();
@@ -216,7 +231,10 @@ public class parkingManagementUI extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTextArea txtDisplayArea;
     private javax.swing.JTextField txtOwnerName;
     private javax.swing.JTextField txtPlateNumber;
     private javax.swing.JTextField txtSearchPlate;
