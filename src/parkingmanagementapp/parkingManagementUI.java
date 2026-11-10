@@ -277,6 +277,44 @@ private void searchVehicle() {
                     "Search Result", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     }
+private void recordExitVehicle() {
+        String plateToExit = txtSearchPlate.getText().trim();
+        if (plateToExit.isEmpty()) {
+            plateToExit = txtPlateNumber.getText().trim();
+        }
+
+        if (plateToExit.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Enter a plate number to process exit.", "Input Required", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        VehicleNode target = parkingList.search(plateToExit);
+        if (target == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Vehicle record not found.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        long durationMillis = System.currentTimeMillis() - target.entryTimeMillis;
+        double hoursParked = Math.max(1.0, Math.ceil(durationMillis / (1000.0 * 60 * 60)));
+        double hourlyRate = target.vehicleType.equalsIgnoreCase("Motorcycle") ? 1.0 : 2.0;
+        double totalFee = 5.0 + (hoursParked * hourlyRate);
+
+        int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+                "Vehicle Exit Billing Summary:\n\n" +
+                        "Plate: " + target.plateNumber + "\n" +
+                        "Owner: " + target.ownerName + "\n" +
+                        "Hours Billed: " + (int) hoursParked + " hr(s)\n" +
+                        "Total Fee: $" + String.format("%.2f", totalFee) + "\n\nConfirm Exit?",
+                "Fee Calculation",
+                javax.swing.JOptionPane.YES_NO_OPTION);
+
+        if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+            parkingList.remove(target.plateNumber);
+            updateDisplayArea();
+            clearInputs();
+            javax.swing.JOptionPane.showMessageDialog(this, "Vehicle exit recorded and removed from queue.");
+        }
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAddVehicle;
