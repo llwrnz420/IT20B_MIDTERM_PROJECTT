@@ -10,9 +10,8 @@ package parkingmanagementapp;
  */
 public class parkingManagementUI extends javax.swing.JFrame {
 
-    /**
-     * Creates new form parkingManagementUI
-     */
+    private CustomLinkedList parkingList = new CustomLinkedList();
+    
     public parkingManagementUI() {
         initComponents();
         setLocationRelativeTo(null);
@@ -226,6 +225,10 @@ public class parkingManagementUI extends javax.swing.JFrame {
 
         if (plate.isEmpty() || owner.isEmpty()) {
             javax.swing.JOptionPane.showMessageDialog(this, "Please fill in all vehicle information.", "Input Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+    if (parkingList.search(plate) != null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Vehicle with plate " + plate + " is already registered!", "Duplicate Error", javax.swing.JOptionPane.WARNING_MESSAGE);
             return;
         }
     }
