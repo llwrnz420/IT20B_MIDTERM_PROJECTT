@@ -77,6 +77,11 @@ public class parkingManagementUI extends javax.swing.JFrame {
         jLabel5.setText("Vehicle Type");
 
         cbVehicleType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "CAR", "MOTORCYCLE", "TRUCK" }));
+        cbVehicleType.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cbVehicleTypeActionPerformed(evt);
+            }
+        });
 
         btnAddVehicle.setText("REGISTER VEHICLE");
 
@@ -184,6 +189,10 @@ public class parkingManagementUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtPlateNumberActionPerformed
 
+    private void cbVehicleTypeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbVehicleTypeActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cbVehicleTypeActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -218,7 +227,7 @@ public class parkingManagementUI extends javax.swing.JFrame {
             }
         });
     }
-    private void registerVehicle() {
+   private void registerVehicle() {
         String plate = txtPlateNumber.getText().trim();
         String type = (String) cbVehicleType.getSelectedItem();
         String owner = txtOwnerName.getText().trim();
@@ -227,11 +236,25 @@ public class parkingManagementUI extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Please fill in all vehicle information.", "Input Error", javax.swing.JOptionPane.ERROR_MESSAGE);
             return;
         }
-    if (parkingList.search(plate) != null) {
+
+        if (parkingList.search(plate) != null) {
             javax.swing.JOptionPane.showMessageDialog(this, "Vehicle with plate " + plate + " is already registered!", "Duplicate Error", javax.swing.JOptionPane.WARNING_MESSAGE);
             return;
         }
+
+        long currentTime = System.currentTimeMillis();
+        parkingList.add(plate, type, owner, currentTime);
+        javax.swing.JOptionPane.showMessageDialog(this, "Vehicle " + plate + " registered successfully!");
+        clearInputs();
+        updateDisplayArea();
     }
+
+    private void clearInputs() {
+        txtPlateNumber.setText("");
+        txtOwnerName.setText("");
+        txtSearchPlate.setText("");
+    }
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAddVehicle;
